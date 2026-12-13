@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bhk47glyfxlwh" path="res://canvas_layer.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b2rqhk1u0o5l2" path="res://GUI.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://yb78hggg853e" path="res://images/back menue.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dqbk5f7u4yhre" path="res://images/back menue red.png" id="4_lquwl"]
 
 [node name="Main" type="Node" unique_id=662925160]
 
@@ -17,6 +18,10 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_h2yge")
+
+[node name="BackMenue" type="Sprite2D" parent="menu/CanvasLayer/Control" unique_id=1625124934]
+position = Vector2(360, 240)
+texture = ExtResource("4_1bvp3")
 
 [node name="TextureRect" type="TextureRect" parent="menu/CanvasLayer/Control" unique_id=1029153393]
 layout_mode = 0
@@ -35,27 +40,67 @@ text = "Digi Overload"
 [node name="Button Play" type="Button" parent="menu/CanvasLayer/Control" unique_id=1472452098]
 layout_mode = 0
 offset_left = 490.0
-offset_top = 115.0
+offset_top = 110.0
 offset_right = 590.0
-offset_bottom = 147.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 25
 text = "Play"
 
 [node name="Button Options" type="Button" parent="menu/CanvasLayer/Control" unique_id=1422305]
 layout_mode = 0
 offset_left = 490.0
-offset_top = 155.0
-offset_right = 572.0
-offset_bottom = 171.0
-theme_override_font_sizes/font_size = 5
+offset_top = 385.0
+offset_right = 640.0
+offset_bottom = 409.0
+theme_override_font_sizes/font_size = 10
 text = "options (under reconstruction)"
 
 [node name="Button Exit" type="Button" parent="menu/CanvasLayer/Control" unique_id=1833392429]
 layout_mode = 0
 offset_left = 490.0
-offset_top = 177.0
+offset_top = 420.0
 offset_right = 593.0
-offset_bottom = 210.0
+offset_bottom = 470.0
+theme_override_font_sizes/font_size = 30
 text = "EXIT"
+
+[node name="options" type="Control" parent="menu/CanvasLayer/Control" unique_id=1027015845]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackMenueRed" type="Sprite2D" parent="menu/CanvasLayer/Control/options" unique_id=991985088]
+visible = false
+position = Vector2(360, 240)
+texture = ExtResource("4_lquwl")
+
+[node name="Button opt exit" type="Button" parent="menu/CanvasLayer/Control/options" unique_id=1950538144]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 252.0
+offset_right = 140.0
+offset_bottom = 302.0
+theme_override_font_sizes/font_size = 30
+text = "Cancel"
+
+[node name="Button opt defult" type="Button" parent="menu/CanvasLayer/Control/options" unique_id=1068406909]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 190.0
+offset_right = 139.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 30
+text = "Defult"
+
+[node name="Button turn red" type="Button" parent="menu/CanvasLayer/Control/options" unique_id=214277259]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 128.0
+offset_right = 139.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 30
+text = "Red?"
 
 [node name="game" type="Node" parent="." unique_id=1424795267]
 
@@ -63,11 +108,10 @@ text = "EXIT"
 
 [node name="Camera2D" type="Camera2D" parent="game" unique_id=1172306462]
 
-[node name="Marker2D" type="Marker2D" parent="game" unique_id=350562027]
-
-[node name="BackMenue" type="Sprite2D" parent="." unique_id=1625124934]
-texture = ExtResource("4_1bvp3")
-
 [connection signal="pressed" from="menu/CanvasLayer/Control/Button Play" to="menu/CanvasLayer/Control" method="_on_button_play_pressed"]
 [connection signal="pressed" from="menu/CanvasLayer/Control/Button Play" to="menu/CanvasLayer/Control" method="_start_game"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/Button Options" to="menu/CanvasLayer/Control" method="_open_options"]
 [connection signal="pressed" from="menu/CanvasLayer/Control/Button Exit" to="menu/CanvasLayer/Control" method="_exit"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/options/Button opt exit" to="menu/CanvasLayer/Control" method="_exit_options"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/options/Button opt defult" to="menu/CanvasLayer/Control" method="_defult"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/options/Button turn red" to="menu/CanvasLayer/Control" method="_red_button"]

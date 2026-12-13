@@ -20,11 +20,13 @@ func _physics_process(delta):
 		velocity.y = -1
 	if Input.is_action_pressed("go_down"):
 		velocity.y = 1
+	if Input.is_action_pressed("escape"):
+		$"../../menu/CanvasLayer/Control".visible = true
 	
-	
+
 # Checks is the player moves
 	if velocity.length() > 0:
 		position += velocity.normalized() * speed
-		$AnimatedSprite2D.play()
+		$AnimatedSprite2D.play("step")
 	else:
-		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.play("idle")

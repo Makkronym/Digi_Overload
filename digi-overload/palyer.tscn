@@ -11,9 +11,17 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_vgmp0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_ar5m6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_vgmp0")
 }],
 "loop": 1,
 "name": &"step",
@@ -27,6 +35,6 @@ script = ExtResource("1_ed8k8")
 shape = SubResource("CircleShape2D_ed8k8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1220245355]
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_a8eie")
 animation = &"step"
-frame_progress = 0.47945362
