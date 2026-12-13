@@ -1,14 +1,32 @@
 [gd_scene format=3 uid="uid://di7ap2vutyflt"]
 
 [ext_resource type="Script" uid="uid://dhfsfe2but3fk" path="res://palyer.gd" id="1_ed8k8"]
+[ext_resource type="Texture2D" uid="uid://6ka3q4ixe2jg" path="res://images/Player animatin1.png" id="1_vgmp0"]
+[ext_resource type="Texture2D" uid="uid://1ifre47cs8xs" path="res://images/Player animatin2.png" id="2_ar5m6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ed8k8"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_a8eie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vgmp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ar5m6")
+}],
+"loop": 1,
+"name": &"step",
+"speed": 2.0
+}]
+
 [node name="palyer" type="Area2D" unique_id=1561124088]
 script = ExtResource("1_ed8k8")
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842980067]
 shape = SubResource("CircleShape2D_ed8k8")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=848596234]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1220245355]
+sprite_frames = SubResource("SpriteFrames_a8eie")
+animation = &"step"
+frame_progress = 0.47945362

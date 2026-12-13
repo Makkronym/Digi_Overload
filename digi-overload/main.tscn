@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dqkpsxub1gwj7"]
+
+[ext_resource type="PackedScene" uid="uid://di7ap2vutyflt" path="res://palyer.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bhk47glyfxlwh" path="res://canvas_layer.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://b2rqhk1u0o5l2" path="res://GUI.gd" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://yb78hggg853e" path="res://images/back menue.png" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=662925160]
+
+[node name="menu" type="Node" parent="." unique_id=16946087]
+
+[node name="CanvasLayer" parent="menu" unique_id=180462546 instance=ExtResource("2_0xm2m")]
+
+[node name="Control" type="Control" parent="menu/CanvasLayer" unique_id=1406618979]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_h2yge")
+
+[node name="TextureRect" type="TextureRect" parent="menu/CanvasLayer/Control" unique_id=1029153393]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="menu/CanvasLayer/Control" unique_id=1370379939]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 28.0
+offset_right = 674.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 26
+text = "Digi Overload"
+
+[node name="Button Play" type="Button" parent="menu/CanvasLayer/Control" unique_id=1472452098]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 115.0
+offset_right = 590.0
+offset_bottom = 147.0
+text = "Play"
+
+[node name="Button Options" type="Button" parent="menu/CanvasLayer/Control" unique_id=1422305]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 155.0
+offset_right = 572.0
+offset_bottom = 171.0
+theme_override_font_sizes/font_size = 5
+text = "options (under reconstruction)"
+
+[node name="Button Exit" type="Button" parent="menu/CanvasLayer/Control" unique_id=1833392429]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 177.0
+offset_right = 593.0
+offset_bottom = 210.0
+text = "EXIT"
+
+[node name="game" type="Node" parent="." unique_id=1424795267]
+
+[node name="palyer" parent="game" unique_id=1561124088 instance=ExtResource("1_ig7tw")]
+
+[node name="Camera2D" type="Camera2D" parent="game" unique_id=1172306462]
+
+[node name="Marker2D" type="Marker2D" parent="game" unique_id=350562027]
+
+[node name="BackMenue" type="Sprite2D" parent="." unique_id=1625124934]
+texture = ExtResource("4_1bvp3")
+
+[connection signal="pressed" from="menu/CanvasLayer/Control/Button Play" to="menu/CanvasLayer/Control" method="_on_button_play_pressed"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/Button Play" to="menu/CanvasLayer/Control" method="_start_game"]
+[connection signal="pressed" from="menu/CanvasLayer/Control/Button Exit" to="menu/CanvasLayer/Control" method="_exit"]
